@@ -7,11 +7,11 @@
     <title>Projects · omkarlohar.me</title>
     <meta
       name="description"
-      content="Things I have built — side projects, experiments, and open-source work."
+      content="Things I have built after hours: a DIY ESP32 smart door lock with RFID, phone and Stream Deck unlock, and more to come."
     />
     <meta name="author" content="Omkar Lohar" />
     <link rel="canonical" href="https://omkarlohar.me/projects/" />
-    <meta name="theme-color" content="#161617" />
+    <meta name="theme-color" content="#FAFAFC" />
 
     <link rel="icon" type="image/png" href="/favicon/favicon-96x96.png" sizes="96x96" />
     <link rel="shortcut icon" href="/favicon/favicon.ico" />
@@ -26,7 +26,7 @@
     <meta property="og:title" content="Projects · omkarlohar.me" />
     <meta
       property="og:description"
-      content="Things I have built — side projects, experiments, and open-source work."
+      content="Things I have built after hours: a DIY ESP32 smart door lock with RFID, phone and Stream Deck unlock, and more to come."
     />
     <meta property="og:image" content="https://omkarlohar.me/assets/og-gaming.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -39,12 +39,12 @@
     <meta name="twitter:title" content="Projects · omkarlohar.me" />
     <meta
       name="twitter:description"
-      content="Things I have built — side projects, experiments, and open-source work."
+      content="Things I have built after hours: a DIY ESP32 smart door lock with RFID, phone and Stream Deck unlock, and more to come."
     />
     <meta name="twitter:image" content="https://omkarlohar.me/assets/og-gaming.jpg" />
     <meta name="twitter:image:alt" content="A PlayStation 5 on a plain white background" />
-    <script type="module" crossorigin src="/assets/main-DfBDWIxL.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/main-DTcE35lo.css">
+    <script type="module" crossorigin src="/assets/main-DmAreRB3.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/main-DC7AltXU.css">
   </head>
   <body class="bg-white">
     <div data-barba="wrapper" class="relative min-h-screen w-full">
@@ -124,14 +124,364 @@
         </div>
       </div>
       <div data-barba="container" data-barba-namespace="projects" class="relative w-full">
-        <nav class="flex gap-6 p-6 font-sans text-sm text-black">
-          <a href="/">Home</a>
-          <a href="/setup/">Setup</a>
-          <a href="/content/">Content</a>
-          <a href="/gaming/">Gaming</a>
-          <a href="/projects/">Projects</a>
+        <!-- Light page throughout, so the nav carries its own colour rather
+             than the scroll-driven flip the darker heroes need. -->
+        <nav
+          data-nav
+          class="fixed left-0 top-0 z-[400] flex w-full items-center justify-between border-b border-black/5 bg-white/85 px-4 py-5 font-sans text-lg text-black backdrop-blur-md sm:px-6 sm:text-xl"
+        >
+          <div class="flex items-center gap-6 sm:gap-12">
+            <a
+              href="/"
+              class="whitespace-nowrap font-heading font-semibold transition-opacity hover:opacity-60"
+              >&copy; Omkar Lohar</a
+            >
+            <p class="hidden whitespace-nowrap md:block">
+              Pune: <span data-local-time>--:-- --</span>
+            </p>
+          </div>
+
+          <ul class="absolute left-1/2 hidden -translate-x-1/2 gap-8 md:flex lg:gap-12">
+            <li><a href="/content/" class="transition-opacity hover:opacity-60">Content</a></li>
+            <li><a href="/gaming/" class="transition-opacity hover:opacity-60">Gaming</a></li>
+            <li>
+              <a href="/now/" class="transition-opacity hover:opacity-60">Now</a>
+            </li>
+          </ul>
+
+          <a href="/setup/" class="hidden transition-opacity hover:opacity-60 md:block">Setup</a>
+
+          <button
+            type="button"
+            data-menu-toggle
+            class="transition-opacity hover:opacity-60 md:hidden"
+          >
+            Menu
+          </button>
         </nav>
+
+        <!-- Type-led hero, same shape as /now. -->
+        <header
+          class="sticky top-0 isolate flex min-h-[100svh] w-full flex-col overflow-hidden bg-white text-black"
+        >
+          <div
+            class="mx-auto flex w-full max-w-[110rem] flex-1 flex-col justify-center gap-5 px-4 pb-6 pt-24 sm:gap-7 sm:px-6 sm:pb-8 sm:pt-28 lg:pt-32 [@media(max-height:820px)]:pt-20"
+          >
+            <p class="once-in">
+              <span
+                class="inline-block bg-red py-1.5 pl-3 pr-2 font-sans text-xs uppercase tracking-[0.3em] text-white sm:text-sm"
+                >Projects</span
+              >
+            </p>
+            <h1
+              class="once-in font-heading text-[clamp(2.5rem,min(8.5vw,11svh),8.5rem)] font-black uppercase leading-[0.88] tracking-[-0.04em]"
+            >
+              Things I&rsquo;ve<br />
+              <span class="text-red">built</span><br />
+              after hours.
+            </h1>
+            <p class="once-in max-w-[42ch] font-sans text-lg leading-snug text-black/70 sm:text-xl">
+              Side projects where the code has to touch the real world &mdash; wires, solder and
+              all. Each one ships with its own docs.
+            </p>
+          </div>
+
+          <div class="w-full">
+            <div class="overflow-hidden border-y border-black/15 py-4">
+              <div class="flex w-max animate-marquee motion-reduce:animate-none">
+                <ul
+                  aria-hidden="true"
+                  class="flex shrink-0 items-center gap-8 pr-8 font-heading text-2xl font-semibold uppercase tracking-[-0.01em] sm:gap-12 sm:pr-12 sm:text-4xl"
+                >
+                  <li>ESP32</li>
+                  <li class="text-red">&bull;</li>
+                  <li>RFID</li>
+                  <li class="text-red">&bull;</li>
+                  <li>Wi-Fi</li>
+                  <li class="text-red">&bull;</li>
+                  <li>Stream Deck</li>
+                  <li class="text-red">&bull;</li>
+                  <li>Soldering</li>
+                  <li class="text-red">&bull;</li>
+                </ul>
+                <ul
+                  aria-hidden="true"
+                  class="flex shrink-0 items-center gap-8 pr-8 font-heading text-2xl font-semibold uppercase tracking-[-0.01em] sm:gap-12 sm:pr-12 sm:text-4xl"
+                >
+                  <li>ESP32</li>
+                  <li class="text-red">&bull;</li>
+                  <li>RFID</li>
+                  <li class="text-red">&bull;</li>
+                  <li>Wi-Fi</li>
+                  <li class="text-red">&bull;</li>
+                  <li>Stream Deck</li>
+                  <li class="text-red">&bull;</li>
+                  <li>Soldering</li>
+                  <li class="text-red">&bull;</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="mx-auto w-full max-w-[110rem] px-4 py-4 sm:px-6 sm:py-5">
+              <dl class="flex flex-wrap gap-x-10 gap-y-4 font-sans text-base sm:text-lg">
+                <div>
+                  <dt class="text-black/40">Repo</dt>
+                  <dd class="text-black">
+                    <a
+                      href="https://github.com/omkarlhr9595/hobbie"
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      class="transition-colors hover:text-red"
+                      >hobbie</a
+                    >
+                  </dd>
+                </div>
+                <div>
+                  <dt class="text-black/40">Latest</dt>
+                  <dd class="text-black">DIY smart door lock</dd>
+                </div>
+                <div>
+                  <dt class="text-black/40">Updated</dt>
+                  <dd class="text-red">
+                    <time datetime="2026-12-28">28 December 2026</time>
+                  </dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </header>
+
+        <div class="relative [filter:drop-shadow(0_-18px_40px_rgba(0,0,0,0.20))]">
+          <main
+            data-cover
+            class="relative bg-white pt-[8svh] text-black [--cut:7vw] [clip-path:polygon(0_var(--cut),100%_0,100%_100%,0_100%)]"
+          >
+            <div data-cover-inner>
+              <!-- 01 — the door lock -->
+              <section>
+                <div class="mx-auto w-full max-w-6xl px-4 py-24 sm:px-6 sm:py-32">
+                  <div
+                    class="grid gap-10 sm:grid-cols-[6rem_1fr] sm:gap-12 lg:grid-cols-[10rem_1fr]"
+                  >
+                    <p data-reveal class="font-sans text-lg text-red sm:text-xl">01</p>
+                    <div>
+                      <h2
+                        data-reveal
+                        class="max-w-3xl font-heading text-[clamp(1.6rem,3.4vw,2.75rem)] font-semibold leading-[1.15] tracking-[-0.02em]"
+                      >
+                        DIY smart door lock
+                      </h2>
+                      <p
+                        data-reveal
+                        class="mt-8 max-w-[62ch] font-sans text-lg leading-relaxed text-black/70 lg:text-xl"
+                      >
+                        A 12V solenoid on the flat door, run by an ESP32 in a reused tin. Tap a card
+                        on the reader outside, press the button inside, open
+                        <span class="text-black">door.local</span> on a phone, or hit one key on my
+                        Stream Deck + and the lock pulls in for three seconds. Built on a tight
+                        budget, with no drilling and no multimeter &mdash; the cable tester is a
+                        sketch running on the same ESP32.
+                      </p>
+
+                      <figure data-reveal class="mt-12">
+                        <a
+                          href="https://omkarlohar.me/hobbie/door/#photos"
+                          target="_blank"
+                          rel="noreferrer noopener"
+                          class="block overflow-hidden bg-black/[0.03]"
+                        >
+                          <img
+                            src="https://omkarlohar.me/hobbie/door/photos/whole-setup.jpg"
+                            alt="The installed door lock: control box by the switchboard, LAN cable across to the door, lock wire over the frame"
+                            width="1600"
+                            height="1200"
+                            loading="lazy"
+                            class="block h-auto w-full transition-transform duration-700 ease-[cubic-bezier(0.34,1,0.64,1)] hover:scale-[1.02]"
+                          />
+                        </a>
+                        <figcaption class="mt-3 font-sans text-sm text-black/45">
+                          The finished install. More photos, the circuit diagram and the wiring are
+                          in the docs.
+                        </figcaption>
+                      </figure>
+
+                      <dl class="border-black/12 mt-12 border-t">
+                        <div
+                          data-reveal
+                          class="border-black/12 flex flex-col gap-2 border-b py-7 sm:flex-row sm:items-baseline sm:gap-10"
+                        >
+                          <dt
+                            class="w-full shrink-0 font-heading text-xl font-semibold sm:w-56 sm:text-2xl"
+                          >
+                            Opens with
+                          </dt>
+                          <dd class="font-sans text-base leading-relaxed text-black/65 lg:text-lg">
+                            Inside button, a PIN page on the phone, RFID cards and NFC stickers,
+                            iPhone and Android NFC shortcuts, and a Stream Deck key that finds the
+                            door even when its IP changes.
+                          </dd>
+                        </div>
+                        <div
+                          data-reveal
+                          class="border-black/12 flex flex-col gap-2 border-b py-7 sm:flex-row sm:items-baseline sm:gap-10"
+                        >
+                          <dt
+                            class="w-full shrink-0 font-heading text-xl font-semibold sm:w-56 sm:text-2xl"
+                          >
+                            Hardware
+                          </dt>
+                          <dd class="font-sans text-base leading-relaxed text-black/65 lg:text-lg">
+                            ESP32, 5V relay, HIL-1039L 12V solenoid, RC522 reader on a 2.6&nbsp;m
+                            LAN cable between two RJ45 breakouts, 1N4007 diode, 100&nbsp;&micro;F
+                            cap.
+                          </dd>
+                        </div>
+                        <div
+                          data-reveal
+                          class="border-black/12 flex flex-col gap-2 border-b py-7 sm:flex-row sm:items-baseline sm:gap-10"
+                        >
+                          <dt
+                            class="w-full shrink-0 font-heading text-xl font-semibold sm:w-56 sm:text-2xl"
+                          >
+                            Hard parts
+                          </dt>
+                          <dd class="font-sans text-base leading-relaxed text-black/65 lg:text-lg">
+                            Getting SPI to survive 2.6&nbsp;m of cable (500&nbsp;kHz instead of
+                            4&nbsp;MHz), testing every wire without a multimeter, and a reader that
+                            quietly reset itself after hours &mdash; now it checks itself every
+                            10&nbsp;seconds and recovers.
+                          </dd>
+                        </div>
+                        <div
+                          data-reveal
+                          class="border-black/12 flex flex-col gap-2 border-b py-7 sm:flex-row sm:items-baseline sm:gap-10"
+                        >
+                          <dt
+                            class="w-full shrink-0 font-heading text-xl font-semibold sm:w-56 sm:text-2xl"
+                          >
+                            Safety
+                          </dt>
+                          <dd class="font-sans text-base leading-relaxed text-black/65 lg:text-lg">
+                            Relay on for exactly 3&nbsp;s, unlocks at least 5&nbsp;s apart, relay
+                            forced off at boot, and every way in goes through one function.
+                          </dd>
+                        </div>
+                      </dl>
+
+                      <div
+                        data-reveal
+                        class="mt-12 flex flex-wrap gap-x-8 gap-y-3 font-sans text-lg lg:text-xl"
+                      >
+                        <a
+                          href="https://omkarlohar.me/hobbie/door/"
+                          target="_blank"
+                          rel="noreferrer noopener"
+                          class="text-red underline decoration-red/30 underline-offset-4 transition-colors hover:decoration-red"
+                          >Docs &amp; circuit diagram &rarr;</a
+                        >
+                        <a
+                          href="https://github.com/omkarlhr9595/hobbie/tree/main/door"
+                          target="_blank"
+                          rel="noreferrer noopener"
+                          class="underline decoration-black/25 underline-offset-4 transition-colors hover:text-red hover:decoration-red"
+                          >Code on GitHub &rarr;</a
+                        >
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- 02 — what's next -->
+              <section class="border-t border-black/10">
+                <div class="mx-auto w-full max-w-6xl px-4 py-24 sm:px-6 sm:py-32">
+                  <div
+                    class="grid gap-10 sm:grid-cols-[6rem_1fr] sm:gap-12 lg:grid-cols-[10rem_1fr]"
+                  >
+                    <p data-reveal class="font-sans text-lg text-red sm:text-xl">02</p>
+                    <div>
+                      <h2
+                        data-reveal
+                        class="max-w-3xl font-heading text-[clamp(1.6rem,3.4vw,2.75rem)] font-semibold leading-[1.15] tracking-[-0.02em]"
+                      >
+                        More on the bench
+                      </h2>
+                      <p
+                        data-reveal
+                        class="mt-8 max-w-[62ch] font-sans text-lg leading-relaxed text-black/70 lg:text-xl"
+                      >
+                        Everything I build in my spare time goes into one repo,
+                        <a
+                          href="https://github.com/omkarlhr9595/hobbie"
+                          target="_blank"
+                          rel="noreferrer noopener"
+                          class="text-red underline decoration-red/30 underline-offset-4 transition-colors hover:decoration-red"
+                          >hobbie</a
+                        >. The door was the first; the next one lands here when it works.
+                      </p>
+
+                      <div
+                        data-reveal
+                        class="mt-16 flex flex-wrap gap-x-8 gap-y-3 font-sans text-lg lg:text-xl"
+                      >
+                        <a
+                          href="/setup/"
+                          class="underline decoration-black/25 underline-offset-4 transition-colors hover:text-red hover:decoration-red"
+                          >The desk &rarr;</a
+                        >
+                        <a
+                          href="/now/"
+                          class="underline decoration-black/25 underline-offset-4 transition-colors hover:text-red hover:decoration-red"
+                          >What I&rsquo;m up to &rarr;</a
+                        >
+                        <a
+                          href="/"
+                          class="underline decoration-black/25 underline-offset-4 transition-colors hover:text-red hover:decoration-red"
+                          >About me &rarr;</a
+                        >
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            </div>
+          </main>
+        </div>
+        <div
+          data-menu-backdrop
+          data-open="false"
+          class="pointer-events-none fixed inset-0 z-[500] bg-black/60 opacity-0 transition-opacity duration-500 data-[open=true]:pointer-events-auto data-[open=true]:opacity-100 md:hidden"
+        ></div>
+        <aside
+          data-menu-panel
+          data-open="false"
+          class="fixed inset-y-0 right-0 z-[501] flex w-[78vw] max-w-xs translate-x-full flex-col bg-black px-6 py-5 font-sans text-white transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] data-[open=true]:translate-x-0 md:hidden"
+        >
+          <button
+            type="button"
+            data-menu-close
+            class="self-end text-lg transition-opacity hover:opacity-60"
+          >
+            Close
+          </button>
+          <ul class="mt-10 flex flex-col gap-6 text-3xl">
+            <li><a href="/" data-menu-close>Home</a></li>
+            <li><a href="/setup/" data-menu-close>Setup</a></li>
+            <li><a href="/content/" data-menu-close>Content</a></li>
+            <li><a href="/gaming/" data-menu-close>Gaming</a></li>
+            <li><a href="/now/" data-menu-close>Now</a></li>
+            <li><a href="/projects/" data-menu-close>Projects</a></li>
+          </ul>
+          <p class="mt-auto text-lg opacity-70">Pune: <span data-local-time>--:-- --</span></p>
+        </aside>
       </div>
     </div>
+    <!-- Inverting lens that trails the pointer. It sits outside the barba
+         container so it survives page swaps, and above everything except the
+         loading curtain. -->
+    <div
+      data-cursor
+      class="pointer-events-none fixed left-0 top-0 z-[600] h-16 w-16 rounded-full opacity-0 [backdrop-filter:invert(1)] max-[1024px]:hidden"
+    ></div>
   </body>
 </html>
